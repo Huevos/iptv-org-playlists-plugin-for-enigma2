@@ -52,7 +52,7 @@ class Fetcher():
 		os_makedirs(self.tempDir, exist_ok=True)
 		link = self.playlists[config.plugins.iptv_org.current.value]
 		try:
-			response = get(link, timeout=2.50)
+			response = get(link, timeout=(2.50, 5.0))
 			response.raise_for_status()
 			with open(self.tempDir + "/" + config.plugins.iptv_org.current.value, "wb") as f:
 				f.write(response.content)
