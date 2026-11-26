@@ -67,7 +67,10 @@ class Fetcher():
 			group_title = ""
 			channelname = ""
 			url = ""
-			with open(self.tempDir + "/" + config.plugins.iptv_org.current.value, encoding='utf-8', errors="ignore") as f:
+			fpath = self.tempDir + "/" + config.plugins.iptv_org.current.value
+			if not os_path.exists(fpath):
+				return
+			with open(fpath, encoding='utf-8', errors="ignore") as f:
 				for line in f:
 					if line.startswith("#EXTINF:"):
 						group_title = ""
